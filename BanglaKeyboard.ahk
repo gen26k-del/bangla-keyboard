@@ -4868,6 +4868,11 @@ Dict["ritika"] := [U("098B09A409BF099509BE")]
 Dict["arjun"] := [U("098509B009CD099C09C109A8")]
 Dict["mashrafe"] := [U("09AE09BE09B609B009BE09AB09BF")]
 Dict["mustafiz"] := [U("09AE09C109B809CD09A409BE09AB09BF099C")]
+Dict["siratul"] := [U("09B809BF09B009BE09A409C109B2")]
+Dict["mustakim"] := [U("09AE09C109B809CD09A409BE099509BF09AE")]
+Dict["mustakin"] := [U("09AE09C109B809CD09A409BE099509BF09AE")]
+Dict["mostakim"] := [U("09AE09C109B809CD09A409BE099509BF09AE")]
+Dict["sirat"] := [U("09B809BF09B009BE09A4")]
 DictKeys := []
 for k, v in Dict
     DictKeys.Push(k)
@@ -7456,7 +7461,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 35
+SCRIPT_VERSION := 36
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 CoordMode("ToolTip", "Screen")
