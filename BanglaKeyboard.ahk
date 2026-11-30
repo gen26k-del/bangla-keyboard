@@ -4930,7 +4930,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 29
+SCRIPT_VERSION := 30
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 CoordMode("ToolTip", "Screen")
@@ -5330,7 +5330,7 @@ CheckUpdate(manual := false) {
         }
         if (Integer(newVer) <= SCRIPT_VERSION) {
             if (manual)
-                MsgBox(U("098609AA09A809BE09B00020099509BF09AC09CB09B009CD09A10020098609AA002D099F09C1002D09A109C7099F00200986099B09C70964"), "BanglaKeyboard", "Iconi")
+                MsgBox(U("098609AA09A809BE09B00020099509BF09AC09CB09B009CD09A10020098609AA002D099F09C1002D09A109C7099F00200986099B09C70964") . " (v" . SCRIPT_VERSION . ")", "BanglaKeyboard", "Iconi")
             return
         }
         ; silent auto-update: apply without asking (user request 2026-11-30)
@@ -5356,9 +5356,11 @@ CheckUpdate(manual := false) {
 
 ; ---------- tray & learned-words window ----------
 BuildTray() {
-    global Enabled, Profiles, ActiveProfile, ShowSugBox
+    global Enabled, Profiles, ActiveProfile, ShowSugBox, SCRIPT_VERSION
     toggleLabel := U("09AC09BE098209B209BE002009AE09CB09A10020099A09BE09B209C1002F09AC09A809CD09A700200028004600390029")
     A_TrayMenu.Delete()
+    A_TrayMenu.Add("BanglaKeyboard v" . SCRIPT_VERSION, (*) => CheckUpdate(true))
+    A_TrayMenu.Add()
     A_TrayMenu.Add(toggleLabel, (*) => ToggleMode())
     if (Enabled)
         A_TrayMenu.Check(toggleLabel)
@@ -5382,7 +5384,7 @@ BuildTray() {
     A_TrayMenu.Add(U("098609AA09A109C7099F0020099A09C709950020099509B009C109A8"), (*) => CheckUpdate(true))
     A_TrayMenu.Add()
     A_TrayMenu.Add(U("09AC09A809CD09A70020099509B009C109A80020002800450078006900740029"), (*) => ExitApp())
-    A_IconTip := Enabled ? U("00420061006E0067006C00610020004100490020004B006500790062006F00610072006400202014002009AC09BE098209B209BE002009AE09CB09A1") : U("00420061006E0067006C00610020004100490020004B006500790062006F0061007200640020201400200045006E0067006C006900730068002009AE09CB09A1")
+    A_IconTip := Enabled ? U("00420061006E0067006C00610020004100490020004B006500790062006F00610072006400202014002009AC09BE098209B209BE002009AE09CB09A1") : U("00420061006E0067006C00610020004100490020004B006500790062006F0061007200640020201400200045006E0067006C006900730068002009AE09CB09A1") . " (v" . SCRIPT_VERSION . ")"
 }
 
 ShowLearned() {
