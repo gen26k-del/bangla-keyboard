@@ -5537,7 +5537,7 @@ BuildTray()
 updTo := IniRead(IniFile, "Settings", "UpdatedTo", "")
 if (updTo != "") {
     IniDelete(IniFile, "Settings", "UpdatedTo")
-    TrayTip(U("09A809A409C109A80020098609AA09A109C7099F002009B909AF09BC09C70020099709C7099B09C70964003A0020007600") . updTo, "BanglaKeyboard")
+    TrayTip(U("09A809A409C109A80020098609AA09A109C7099F002009B909AF09BC09C70020099709C7099B09C70964003A00200076") . updTo, "BanglaKeyboard")
 }
 ih := InputHook("I1 V")
 ih.OnChar := CharHandler
