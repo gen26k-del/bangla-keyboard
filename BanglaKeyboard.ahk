@@ -4930,7 +4930,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 28
+SCRIPT_VERSION := 29
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 CoordMode("ToolTip", "Screen")
@@ -5318,7 +5318,7 @@ FixLast() {
 
 ; ---------- auto update ----------
 CheckUpdate(manual := false) {
-    global SCRIPT_VERSION, VER_URL, FILE_URL
+    global SCRIPT_VERSION, VER_URL, FILE_URL, IniFile
     try {
         tmpVer := A_Temp . "\bk_ver.txt"
         Download(VER_URL . "?t=" . A_TickCount, tmpVer)
@@ -5333,19 +5333,20 @@ CheckUpdate(manual := false) {
                 MsgBox(U("098609AA09A809BE09B00020099509BF09AC09CB09B009CD09A10020098609AA002D099F09C1002D09A109C7099F00200986099B09C70964"), "BanglaKeyboard", "Iconi")
             return
         }
-        r := MsgBox(U("09A809A409C109A80020098609AA09A109C7099F00200986099B09C700210020098F099609A809870020098609AA09A109C7099F0020099509B009AC09C709A8003F"), "BanglaKeyboard", "YesNo Iconi")
-        if (r != "Yes")
-            return
+        ; silent auto-update: apply without asking (user request 2026-11-30)
         tmpFile := A_Temp . "\BanglaKeyboard_new.ahk"
         Download(FILE_URL . "?t=" . A_TickCount, tmpFile)
         content := FileRead(tmpFile)
         if (!InStr(content, "SCRIPT_VERSION")) {
-            MsgBox(U("098609AA09A109C7099F002009AC09CD09AF09B009CD09A5002009B909AF09BC09C70964"), "BanglaKeyboard", "Iconx")
+            if (manual)
+                MsgBox(U("098609AA09A109C7099F002009AC09CD09AF09B009CD09A5002009B909AF09BC09C70964"), "BanglaKeyboard", "Iconx")
             return
         }
         FileCopy(A_ScriptFullPath, A_ScriptDir . "\BanglaKeyboard.bak.ahk", true)
         FileMove(tmpFile, A_ScriptFullPath, true)
-        MsgBox(U("098609AA09A109C7099F002009B909AF09BC09C70020099709C7099B09C709640020099509BF09AC09CB09B009CD09A10020098609AC09BE09B00020099A09BE09B209C1002009B9099A09CD099B09C7002E002E002E"), "BanglaKeyboard", "Iconi")
+        IniWrite(newVer, IniFile, "Settings", "UpdatedTo")
+        if (manual)
+            MsgBox(U("098609AA09A109C7099F002009B909AF09BC09C70020099709C7099B09C709640020099509BF09AC09CB09B009CD09A10020098609AC09BE09B00020099A09BE09B209C1002009B9099A09CD099B09C7002E002E002E"), "BanglaKeyboard", "Iconi")
         Reload()
     } catch {
         if (manual)
@@ -5533,6 +5534,11 @@ LoadSettings()
 if (FileExist(A_ScriptDir . "\icon.ico"))
     TraySetIcon(A_ScriptDir . "\icon.ico")
 BuildTray()
+updTo := IniRead(IniFile, "Settings", "UpdatedTo", "")
+if (updTo != "") {
+    IniDelete(IniFile, "Settings", "UpdatedTo")
+    TrayTip(U("09A809A409C109A80020098609AA09A109C7099F002009B909AF09BC09C70020099709C7099B09C70964003A0020007600") . updTo, "BanglaKeyboard")
+}
 ih := InputHook("I1 V")
 ih.OnChar := CharHandler
 ih.Start()
