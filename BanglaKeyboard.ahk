@@ -4858,12 +4858,14 @@ Dict["mark"] := [U("09AE09BE09B009CD0995")]
 Dict["tax"] := [U("099F09CD09AF09BE099509CD09B8")]
 Dict["printer"] := [U("09AA09CD09B009BF09A809CD099F09BE09B0")]
 Dict["queen"] := [U("099509C1098709A8")]
+Dict["final"] := [U("09AB09BE098709A809BE09B2")]
 DictKeys := []
 for k, v in Dict
     DictKeys.Push(k)
 
 ; ---------- sentence context (bigram + followers) ----------
 Bigram := Map()
+Bigram[U("09AA09B009C0099509CD09B709BE") . "|asa"] := U("0986099B09C7")
 Bigram[U("098609AE09BF") . "|exam"] := U("09AA09B009C0099509CD09B709BE")
 Bigram[U("09A409C109AE09BF") . "|exam"] := U("09AA09B009C0099509CD09B709BE")
 Bigram[U("09B809C7") . "|exam"] := U("09AA09B009C0099509CD09B709BE")
@@ -4993,7 +4995,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 32
+SCRIPT_VERSION := 33
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 CoordMode("ToolTip", "Screen")
