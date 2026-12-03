@@ -6119,12 +6119,46 @@ Dict["summer"] := [U("09B809BE09AE09BE09B0"), U("099709CD09B009C009B709CD09AE")]
 Dict["winter"] := [U("0989098709A809CD099F09BE09B0"), U("09B609C009A4")]
 Dict["spring"] := [U("09B809CD09AA09CD09B009BF0982"), U("09AC09B809A809CD09A4")]
 Dict["ice"] := [U("0986098709B8"), U("09AC09B009AB")]
+Dict["toni"] := [U("099F09A809BF")]
+Dict["saju"] := [U("09B809BE099C09C1")]
+Dict["mithun"] := [U("09AE09BF09A009C109A8")]
+Dict["russel"] := [U("09B009BE09B809C709B2")]
+Dict["nasim"] := [U("09A809BE09B809BF09AE")]
+Dict["kasem"] := [U("099509BE09B609C709AE")]
+Dict["jashim"] := [U("099C09B809BF09AE")]
+Dict["jasim"] := [U("099C09B809BF09AE")]
+Dict["hasem"] := [U("09B909BE09B609C709AE")]
+Dict["jewel"] := [U("099C09C109AF09BC09C709B2")]
+Dict["dipon"] := [U("09A609C009AA09A8")]
+Dict["tipon"] := [U("099F09BF09AA09A8")]
+Dict["khokon"] := [U("099609CB099509A8")]
+Dict["khoka"] := [U("099609CB099509BE")]
+Dict["bablu"] := [U("09AC09BE09AC09B209C1")]
+Dict["nurjahan"] := [U("09A809C209B0099C09BE09B909BE09A8")]
+Dict["jahanara"] := [U("099C09BE09B909BE09A809BE09B009BE")]
+Dict["tina"] := [U("099F09BF09A809BE")]
+Dict["gita"] := [U("099709C009A409BE")]
+Dict["champa"] := [U("099A09AE09CD09AA09BE")]
+Dict["shampa"] := [U("09B609AE09CD09AA09BE")]
+Dict["rampa"] := [U("09B009AE09CD09AA09BE")]
+Dict["chhaya"] := [U("099B09BE09AF09BC09BE")]
+Dict["chameli"] := [U("099A09BE09AE09C709B209C0")]
+Dict["chandni"] := [U("099A09BE098109A609A809C0")]
+Dict["abirul"] := [U("098609AC09BF09B009C109B2")]
+Dict["mofizur"] := [U("09AE09AB09BF099C09C109B0")]
+Dict["samad"] := [U("09B809BE09AE09BE09A6")]
+Dict["salauddin"] := [U("09B809BE09B209BE098909A609CD09A609BF09A8")]
+Dict["rumana"] := [U("09B009C109AE09BE09A809BE")]
+Dict["biswas"] := [U("09AC09BF09B609CD09AC09BE09B8")]
+Dict["malek"] := [U("09AE09BE09B209C70995")]
+Dict["gani"] := [U("099709A809BF")]
 DictKeys := []
 for k, v in Dict
     DictKeys.Push(k)
 
 ; ---------- sentence context (bigram + followers) ----------
 Bigram := Map()
+Bigram[U("098609AC09CD09A609C109B2") . "|bari"] := U("09AC09BE09B009C0")
 Bigram[U("098609AE09BF") . "|weather"] := U("098609AC09B909BE099309AF09BC09BE")
 Bigram[U("09A409C109AE09BF") . "|weather"] := U("098609AC09B909BE099309AF09BC09BE")
 Bigram[U("09B809C7") . "|weather"] := U("098609AC09B909BE099309AF09BC09BE")
@@ -10989,7 +11023,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 43
+SCRIPT_VERSION := 44
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 CoordMode("ToolTip", "Screen")
