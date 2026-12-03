@@ -546,7 +546,7 @@ Dict["baranda"] := [U("09AC09BE09B009BE09A809CD09A609BE")]
 Dict["barano"] := [U("09AC09BE09A109BC09BE09A809CB")]
 Dict["baranw"] := [U("09AC09BE09A109BC09BE09A809CB")]
 Dict["barbe"] := [U("09AC09BE09A109BC09AC09C7")]
-Dict["bari"] := [U("09AC09BE09A109BC09BF")]
+Dict["bari"] := [U("09AC09BE09A109BC09BF"), U("09AC09BE09B009C0")]
 Dict["baro"] := [U("09AC09BE09B009CB")]
 Dict["barw"] := [U("09AC09BE09B009CB")]
 Dict["bary"] := [U("09AC09BE09A109BC09BF")]
@@ -11023,7 +11023,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 44
+SCRIPT_VERSION := 45
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 CoordMode("ToolTip", "Screen")
