@@ -4035,7 +4035,7 @@ Dict["likhesa"] := [U("09B209BF099609C7099B09C7")]
 Dict["oikana"] := [U("09930987099609BE09A809C7")]
 Dict["poresa"] := [U("09AA09A109BC09C7099B09C7")]
 Dict["sabhab a"] := [U("09B809C709AD09BE09AC09C7")]
-Dict["sadika"] := [U("09B809C709A609BF099509C7")]
+Dict["sadika"] := [U("09B809BE09A609BF099509BE"), U("09B809C709A609BF099509C7")]
 Dict["saibhaba"] := [U("09B809C7098709AD09BE09AC09C7")]
 Dict["seikana"] := [U("09B809C70987099609BE09A809C7")]
 Dict["saikhana"] := [U("09B809C70987099609BE09A809C7")]
@@ -4765,7 +4765,7 @@ Dict["santa"] := [U("09B609BE09A809CD09A409BE")]
 Dict["shahina"] := [U("09B609BE09B909BF09A809BE")]
 Dict["shahin"] := [U("09B609BE09B909C009A8"), U("09B609BE09B909BF09A8")]
 Dict["shakila"] := [U("09B609BE099509BF09B209BE")]
-Dict["sakila"] := [U("09B609BE099509BF09B209BE")]
+Dict["sakila"] := [U("09B609BE099509BF09B209BE"), U("09B809BE099509BF09B209BE")]
 Dict["shahida"] := [U("09B609BE09B909BF09A609BE")]
 Dict["sahida"] := [U("09B609BE09B909BF09A609BE")]
 Dict["abdur"] := [U("098609AC09CD09A609C109B0")]
@@ -6599,12 +6599,60 @@ Dict["shewrapara"] := [U("09B609C7099309A109BC09BE09AA09BE09A109BC09BE")]
 Dict["agargaon"] := [U("0986099709BE09B0099709BE09810993")]
 Dict["secretariat"] := [U("09B8099A09BF09AC09BE09B209AF09BC")]
 Dict["kamalapur"] := [U("099509AE09B209BE09AA09C109B0")]
+Dict["nusratjahan"] := [U("09A809C109B809B009BE09A4099C09BE09B909BE09A8")]
+Dict["farzana"] := [U("09AB09BE09B0099C09BE09A809BE")]
+Dict["aysha"] := [U("098609AF09BC09C709B609BE")]
+Dict["maria"] := [U("09AE09BE09B009BF09AF09BC09BE")]
+Dict["rafia"] := [U("09B009BE09AB09BF09AF09BC09BE")]
+Dict["samia"] := [U("09B809BE09AE09BF09AF09BC09BE")]
+Dict["samira"] := [U("09B809BE09AE09BF09B009BE")]
+Dict["sabrina"] := [U("09B809BE09AC09B009BF09A809BE")]
+Dict["sadia"] := [U("09B809BE09A609BF09AF09BC09BE")]
+Dict["sadiya"] := [U("09B809BE09A609BF09AF09BC09BE")]
+Dict["safia"] := [U("09B809BE09AB09BF09AF09BC09BE")]
+Dict["sahera"] := [U("09B609BE09B909C709B009BE")]
+Dict["sajida"] := [U("09B809BE099C09BF09A609BE")]
+Dict["afrin"] := [U("098609AB09B009BF09A8")]
+Dict["afrina"] := [U("098609AB09B009BF09A809BE")]
+Dict["afroza"] := [U("098609AB09B009CB099C09BE")]
+Dict["afroja"] := [U("098609AB09B009CB099C09BE")]
+Dict["tasfia"] := [U("09A409BE09B809AB09BF09AF09BC09BE")]
+Dict["tasfiya"] := [U("09A409BE09B809AB09BF09AF09BC09BE")]
+Dict["taslim"] := [U("09A409B809B209BF09AE")]
+Dict["tasin"] := [U("09A409BE09B809BF09A8")]
+Dict["tasnia"] := [U("09A409BE09B809A809BF09AF09BC09BE")]
+Dict["tasnim"] := [U("09A409BE09B809A809BF09AE")]
+Dict["shamsun"] := [U("09B609BE09AE09B809C109A8")]
+Dict["shamsu"] := [U("09B609BE09AE09B809C1")]
+Dict["nurunnahar"] := [U("09A809C209B009C109A809CD09A809BE09B909BE09B0")]
+Dict["nurun"] := [U("09A809C209B009C109A8")]
+Dict["kamrun"] := [U("099509BE09AE09B009C109A8")]
+Dict["kamrunnahar"] := [U("099509BE09AE09B009C109A809CD09A809BE09B909BE09B0")]
+Dict["khairun"] := [U("099609BE09AF09BC09B009C109A8")]
+Dict["khairunnahar"] := [U("099609BE09AF09BC09B009C109A809CD09A809BE09B909BE09B0")]
+Dict["badru"] := [U("09AC09A609B009C1")]
+Dict["badrunnahar"] := [U("09AC09A609B009C109A809CD09A809BE09B909BE09B0")]
+Dict["farida"] := [U("09AB09B009BF09A609BE")]
+Dict["farid"] := [U("09AB09B009BF09A6")]
+Dict["nasrina"] := [U("09A809BE09B809B009BF09A809BE")]
+Dict["sharmila"] := [U("09B609B009CD09AE09BF09B209BE")]
+Dict["sharmistha"] := [U("09B609B009CD09AE09BF09B709CD09A009BE")]
+Dict["khatun"] := [U("099609BE09A409C109A8")]
+Dict["sraboni"] := [U("09B609CD09B009BE09AC09A309C0")]
+Dict["srabonti"] := [U("09B609CD09B009BE09AC09A809CD09A409C0")]
+Dict["swapna"] := [U("09B809CD09AC09AA09CD09A809BE")]
+Dict["suparna"] := [U("09B809C109AA09B009CD09A309BE")]
+Dict["sumita"] := [U("09B809C109AE09BF09A409BE")]
+Dict["sumona"] := [U("09B809C109AE09A809BE")]
+Dict["sumana"] := [U("09B809C109AE09A809BE")]
 DictKeys := []
 for k, v in Dict
     DictKeys.Push(k)
 
 ; ---------- sentence context (bigram + followers) ----------
 Bigram := Map()
+
+
 
 Bigram[U("098609AC09CD09A609C109B2") . "|bari"] := U("09AC09BE09B009C0")
 Bigram[U("098609AE09BF") . "|weather"] := U("098609AC09B909BE099309AF09BC09BE")
@@ -11471,7 +11519,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 48
+SCRIPT_VERSION := 49
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 CoordMode("ToolTip", "Screen")
@@ -12086,3 +12134,4 @@ ih := InputHook("I1 V")
 ih.OnChar := CharHandler
 ih.Start()
 SetTimer(() => CheckUpdate(false), -8000)
+SetTimer(() => CheckUpdate(false), 21600000)  ; re-check every 6 hours so long-running copies update without restart
