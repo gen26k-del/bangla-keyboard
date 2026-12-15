@@ -19511,9 +19511,17 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 63
+SCRIPT_VERSION := 64
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
+; Fallback mirrors (v64): if raw.githubusercontent.com is unreachable from
+; this PC (browser works but Download() fails), try github.com, then jsDelivr.
+VER_URLS := [VER_URL
+    , "https://github.com/gen26k-del/bangla-keyboard/raw/main/version.txt"
+    , "https://cdn.jsdelivr.net/gh/gen26k-del/bangla-keyboard@main/version.txt"]
+FILE_URLS := [FILE_URL
+    , "https://github.com/gen26k-del/bangla-keyboard/raw/main/BanglaKeyboard.ahk"
+    , "https://cdn.jsdelivr.net/gh/gen26k-del/bangla-keyboard@main/BanglaKeyboard.ahk"]
 CoordMode("ToolTip", "Screen")
 BoundaryChars := " .,!?;:'()[]{}<>/-_=+|@#$%^&*~" . Chr(34) . Chr(92) . Chr(96) . Chr(0x0964)
 
@@ -19898,11 +19906,36 @@ FixLast() {
 }
 
 ; ---------- auto update ----------
+; Try each mirror in turn; if AHK Download() fails on all of them, retry
+; with curl.exe (built into Windows 10/11, different network stack).
+TryDownload(urls, dest) {
+    for url in urls {
+        try FileDelete(dest)
+        try {
+            Download(url . "?t=" . A_TickCount, dest)
+            if (FileExist(dest) && FileGetSize(dest) > 0)
+                return true
+        } catch {
+        }
+    }
+    for url in urls {
+        try FileDelete(dest)
+        try {
+            RunWait('curl.exe -L -s --max-time 30 -o "' . dest . '" "' . url . '?t=' . A_TickCount . '"', , "Hide")
+            if (FileExist(dest) && FileGetSize(dest) > 0)
+                return true
+        } catch {
+        }
+    }
+    return false
+}
+
 CheckUpdate(manual := false) {
-    global SCRIPT_VERSION, VER_URL, FILE_URL, IniFile
+    global SCRIPT_VERSION, VER_URLS, FILE_URLS, IniFile
     try {
         tmpVer := A_Temp . "\bk_ver.txt"
-        Download(VER_URL . "?t=" . A_TickCount, tmpVer)
+        if (!TryDownload(VER_URLS, tmpVer))
+            throw Error("version download failed")
         newVer := Trim(FileRead(tmpVer))
         if (!IsInteger(newVer)) {
             if (manual)
@@ -19916,9 +19949,12 @@ CheckUpdate(manual := false) {
         }
         ; silent auto-update: apply without asking (user request 2026-11-30)
         tmpFile := A_Temp . "\BanglaKeyboard_new.ahk"
-        Download(FILE_URL . "?t=" . A_TickCount, tmpFile)
+        if (!TryDownload(FILE_URLS, tmpFile))
+            throw Error("file download failed")
         content := FileRead(tmpFile)
-        if (!InStr(content, "SCRIPT_VERSION")) {
+        ; the file must be exactly the version version.txt promised
+        ; (a stale mirror must never replace a newer copy)
+        if (!InStr(content, "SCRIPT_VERSION := " . newVer)) {
             if (manual)
                 MsgBox(U("098609AA09A109C7099F002009AC09CD09AF09B009CD09A5002009B909AF09BC09C70964"), "BanglaKeyboard", "Iconx")
             return
