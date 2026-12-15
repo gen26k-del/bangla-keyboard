@@ -19511,7 +19511,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 64
+SCRIPT_VERSION := 65
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 ; Fallback mirrors (v64): if raw.githubusercontent.com is unreachable from
@@ -19522,6 +19522,11 @@ VER_URLS := [VER_URL
 FILE_URLS := [FILE_URL
     , "https://github.com/gen26k-del/bangla-keyboard/raw/main/BanglaKeyboard.ahk"
     , "https://cdn.jsdelivr.net/gh/gen26k-del/bangla-keyboard@main/BanglaKeyboard.ahk"]
+; Tray logo (v65): icon.ico sits beside the script; a manual re-download
+; into a fresh folder loses it, so fetch it back automatically if missing.
+ICON_URLS := ["https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/icon.ico"
+    , "https://github.com/gen26k-del/bangla-keyboard/raw/main/icon.ico"
+    , "https://cdn.jsdelivr.net/gh/gen26k-del/bangla-keyboard@main/icon.ico"]
 CoordMode("ToolTip", "Screen")
 BoundaryChars := " .,!?;:'()[]{}<>/-_=+|@#$%^&*~" . Chr(34) . Chr(92) . Chr(96) . Chr(0x0964)
 
@@ -19930,6 +19935,57 @@ TryDownload(urls, dest) {
     return false
 }
 
+; Fetch icon.ico in the background (curl, one mirror at a time, polled by
+; timer) so a missing logo never freezes typing while it downloads.
+EnsureIcon() {
+    static tries := 0
+    static waits := 0
+    static lastSize := -1
+    global ICON_URLS
+    iconPath := A_ScriptDir . "\icon.ico"
+    if (FileExist(iconPath)) {
+        try TraySetIcon(iconPath)
+        return
+    }
+    tmpIcon := A_Temp . "\bk_icon.ico"
+    if (tries > 0) {
+        size := 0
+        try {
+            if (FileExist(tmpIcon))
+                size := FileGetSize(tmpIcon)
+        } catch {
+            size := 0
+        }
+        ; move only once the size stops growing, so a half-downloaded
+        ; icon is never installed
+        if (size > 10000 && size == lastSize) {
+            try {
+                FileMove(tmpIcon, iconPath, true)
+                TraySetIcon(iconPath)
+            } catch {
+            }
+            return
+        }
+        lastSize := size
+        waits += 1
+        if (waits < 9) {
+            SetTimer(() => EnsureIcon(), -2000)
+            return
+        }
+    }
+    tries += 1
+    if (tries > ICON_URLS.Length)
+        return
+    waits := 0
+    lastSize := -1
+    try FileDelete(tmpIcon)
+    try {
+        Run('curl.exe -L -s -f --max-time 15 -o "' . tmpIcon . '" "' . ICON_URLS[tries] . '?t=' . A_TickCount . '"', , "Hide")
+    } catch {
+    }
+    SetTimer(() => EnsureIcon(), -2000)
+}
+
 CheckUpdate(manual := false) {
     global SCRIPT_VERSION, VER_URLS, FILE_URLS, IniFile
     try {
@@ -20152,6 +20208,8 @@ Persistent()
 LoadSettings()
 if (FileExist(A_ScriptDir . "\icon.ico"))
     TraySetIcon(A_ScriptDir . "\icon.ico")
+else
+    SetTimer(() => EnsureIcon(), -3000)
 BuildTray()
 updTo := IniRead(IniFile, "Settings", "UpdatedTo", "")
 if (updTo != "") {
