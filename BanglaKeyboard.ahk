@@ -40731,17 +40731,21 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 80
+SCRIPT_VERSION := 81
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 ; Fallback mirrors (v64): if raw.githubusercontent.com is unreachable from
 ; this PC (browser works but Download() fails), try github.com, then jsDelivr.
 VER_URLS := [VER_URL
     , "https://github.com/gen26k-del/bangla-keyboard/raw/main/version.txt"
-    , "https://cdn.jsdelivr.net/gh/gen26k-del/bangla-keyboard@main/version.txt"]
+    , "https://cdn.jsdelivr.net/gh/gen26k-del/bangla-keyboard@main/version.txt"
+    , "https://cdn.statically.io/gh/gen26k-del/bangla-keyboard/main/version.txt"
+    , "https://raw.githack.com/gen26k-del/bangla-keyboard/main/version.txt"]
 FILE_URLS := [FILE_URL
     , "https://github.com/gen26k-del/bangla-keyboard/raw/main/BanglaKeyboard.ahk"
-    , "https://cdn.jsdelivr.net/gh/gen26k-del/bangla-keyboard@main/BanglaKeyboard.ahk"]
+    , "https://cdn.jsdelivr.net/gh/gen26k-del/bangla-keyboard@main/BanglaKeyboard.ahk"
+    , "https://cdn.statically.io/gh/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
+    , "https://raw.githack.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"]
 ; Tray logo (v65): icon.ico sits beside the script; a manual re-download
 ; into a fresh folder loses it, so fetch it back automatically if missing.
 ICON_URLS := ["https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/icon.ico"
@@ -41210,9 +41214,20 @@ CheckUpdate(manual := false) {
     global SCRIPT_VERSION, VER_URLS, FILE_URLS, IniFile
     try {
         tmpVer := A_Temp . "\bk_ver.txt"
-        if (!TryDownload(VER_URLS, tmpVer))
+        ; Ask EVERY mirror and take the highest version: a stale cached
+        ; mirror must not hide a newer release (v64 stuck: jsDelivr kept
+        ; answering an old version.txt while raw/github were unreachable).
+        bestVer := 0
+        for verUrl in VER_URLS {
+            if (TryDownload([verUrl], tmpVer)) {
+                v := Trim(FileRead(tmpVer))
+                if (IsInteger(v) && Integer(v) > bestVer)
+                    bestVer := Integer(v)
+            }
+        }
+        if (bestVer = 0)
             throw Error("version download failed")
-        newVer := Trim(FileRead(tmpVer))
+        newVer := "" . bestVer
         if (!IsInteger(newVer)) {
             if (manual)
                 MsgBox(U("098609AA09A109C7099F0020099A09C709950020099509B009C109BE002009AF09BE09AF09BC09A809BF09640020098709A809CD099F09BE09B009A809C7099F0020099A09C709950020099509B009C109A80964"), "BanglaKeyboard", "Iconx")
