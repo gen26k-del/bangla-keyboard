@@ -40737,7 +40737,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 84
+SCRIPT_VERSION := 85
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 ; Fallback mirrors (v64): if raw.githubusercontent.com is unreachable from
@@ -41144,6 +41144,27 @@ FixLast() {
 ; Try each mirror in turn; if AHK Download() fails on all of them, retry
 ; with curl.exe (built into Windows 10/11, different network stack).
 TryDownload(urls, dest) {
+    ; WinHttp COM first (v85) + log every failure to bk_update.log beside
+    ; the script so a blocked PC can show exactly why downloads fail.
+    logFile := A_ScriptDir . "\bk_update.log"
+    for url in urls {
+        try FileDelete(dest)
+        try {
+            whr := ComObject("WinHttp.WinHttpRequest.5.1")
+            whr.Open("GET", url . "?t=" . A_TickCount, false)
+            whr.SetTimeouts(5000, 5000, 10000, 15000)
+            whr.Send()
+            if (whr.Status = 200) {
+                FileAppend(whr.ResponseText, dest)
+                if (FileExist(dest) && FileGetSize(dest) > 0)
+                    return true
+            } else {
+                try FileAppend("WinHttp " . whr.Status . " " . url . "`n", logFile)
+            }
+        } catch as e {
+            try FileAppend("WinHttp ERR " . e.Message . " " . url . "`n", logFile)
+        }
+    }
     for url in urls {
         try FileDelete(dest)
         try {
@@ -41156,7 +41177,8 @@ TryDownload(urls, dest) {
     for url in urls {
         try FileDelete(dest)
         try {
-            RunWait('curl.exe -L -s --max-time 30 -o "' . dest . '" "' . url . '?t=' . A_TickCount . '"', , "Hide")
+            ec := RunWait('curl.exe -L -s --max-time 20 -o "' . dest . '" "' . url . '?t=' . A_TickCount . '"', , "Hide")
+            try FileAppend("curl exit " . ec . " " . url . "`n", logFile)
             if (FileExist(dest) && FileGetSize(dest) > 0)
                 return true
         } catch {
