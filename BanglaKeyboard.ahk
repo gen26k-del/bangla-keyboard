@@ -40737,7 +40737,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 86
+SCRIPT_VERSION := 87
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 ; Fallback mirrors (v64): if raw.githubusercontent.com is unreachable from
@@ -41153,7 +41153,6 @@ TryDownload(urls, dest) {
             whr := ComObject("WinHttp.WinHttpRequest.5.1")
             whr.Open("GET", url . "?t=" . A_TickCount, false)
             whr.SetTimeouts(5000, 5000, 10000, 15000)
-            whr.Option(6) := true
             whr.Send()
             if (whr.Status = 200) {
                 FileAppend(whr.ResponseText, dest)
