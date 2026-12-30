@@ -40737,7 +40737,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 82
+SCRIPT_VERSION := 83
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 ; Fallback mirrors (v64): if raw.githubusercontent.com is unreachable from
@@ -41157,6 +41157,18 @@ TryDownload(urls, dest) {
         try FileDelete(dest)
         try {
             RunWait('curl.exe -L -s --max-time 30 -o "' . dest . '" "' . url . '?t=' . A_TickCount . '"', , "Hide")
+            if (FileExist(dest) && FileGetSize(dest) > 0)
+                return true
+        } catch {
+        }
+    }
+    ; PowerShell fallback (v83): some PCs block AutoHotkey/curl downloads
+    ; (antivirus/proxy) while PowerShell still gets through.
+    for url in urls {
+        try FileDelete(dest)
+        try {
+            ps := "powershell -NoProfile -Command \"[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing -Uri '" . url . "?t=" . A_TickCount . "' -OutFile '" . dest . "'\""
+            RunWait(ps, , "Hide")
             if (FileExist(dest) && FileGetSize(dest) > 0)
                 return true
         } catch {
