@@ -12352,6 +12352,12 @@ Dict["khulun"] := [U("099609C109B209C109A8")]
 Dict["esechilam"] := [U("098F09B809C7099B09BF09B209BE09AE")]
 Dict["kheluk"] := [U("099609C709B209C10995")]
 Dict["kinuk"] := [U("099509BF09A809C10995")]
+Dict["tohidul"] := [U("09A409CC09B909BF09A609C109B2")]
+Dict["touhidul"] := [U("09A409CC09B909BF09A609C109B2")]
+Dict["tauhidul"] := [U("09A409CC09B909BF09A609C109B2")]
+Dict["tohid"] := [U("09A409CC09B909BF09A6")]
+Dict["touhid"] := [U("09A409CC09B909BF09A6")]
+Dict["tohidulislam"] := [U("09A409CC09B909BF09A609C109B2098709B809B209BE09AE")]
 DictKeys := []
 for k, v in Dict
     DictKeys.Push(k)
@@ -40731,7 +40737,7 @@ LastSugList := []
 LastSugIdx := 0
 PrevBangla := ""
 ShowSugBox := false
-SCRIPT_VERSION := 81
+SCRIPT_VERSION := 82
 VER_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/version.txt"
 FILE_URL := "https://raw.githubusercontent.com/gen26k-del/bangla-keyboard/main/BanglaKeyboard.ahk"
 ; Fallback mirrors (v64): if raw.githubusercontent.com is unreachable from
